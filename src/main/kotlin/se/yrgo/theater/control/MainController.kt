@@ -6,18 +6,27 @@ import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.ModelAttribute
 import org.springframework.web.bind.annotation.PostMapping
+import se.yrgo.theater.data.SeatRepository
 import se.yrgo.theater.service.BookingService
 
 @Controller
 class MainController(
     private val theaterService: TheaterService,
-    private val bookingService: BookingService
+    private val bookingService: BookingService,
+    private val seatRepository: SeatRepository
 ) {
 
     @GetMapping("/")
-    fun showBookingPage(model: Model): String {
+    fun homePage(model: Model) : String {
         model.addAttribute("bean", CheckAvailabilityBackingBean())
         return "seatBooking"
+    }
+
+    @GetMapping("bootstrap")
+    fun createInitialData(model: Model) : String {
+        val seats = theaterService.seats
+        seatRepository.saveAll(seats)
+        return homePage(model)
     }
 
     @PostMapping("/checkAvailability")
