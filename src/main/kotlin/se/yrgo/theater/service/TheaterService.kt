@@ -22,26 +22,26 @@ class TheaterService {
 
         }
 
-        fun getDescription(row: Char, num: Int) : String {
+        fun getDescription(seatRow: Char, num: Int) : String {
             return when {
-                row == 'O' -> "Back Row"
-                row == 'N' -> "Cheaper Seat"
+                seatRow == 'O' -> "Back Row"
+                seatRow == 'N' -> "Cheaper Seat"
                 num !in 4..<34 -> "Restricted View"
-                row <='B' -> "Best View"
+                seatRow <='B' -> "Best View"
                 else -> "Standard Seat"
             }
         }
 
-        for (row in 'A'..'O') {
+        for (seatRow in 'A'..'O') {
             for (num in 1..36) {
-                hiddenSeats.add(Seat(null, row, num, getPrice(row,num), getDescription(row,num) ))
+                hiddenSeats.add(Seat(seatRow = seatRow, num = num, price = getPrice(seatRow,num), description = getDescription(seatRow,num) ))
             }
         }
     }
 
     fun find(row: Char, num: Int): Seat? {
         return hiddenSeats.find { seat ->
-            seat.row == row && seat.num == num
+            seat.seatRow == row && seat.num == num
 
         }
     }

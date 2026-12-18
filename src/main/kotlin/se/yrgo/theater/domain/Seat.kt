@@ -15,10 +15,11 @@ class Seat(
     @field:GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null,
     @field:Column(name = "seat_row")
-    var row: Char,
+    var seatRow: Char,
     var num: Int,
     var price: BigDecimal,
     var description: String) {
 
-    override fun toString(): String = "Seat $row-$num $$price ($description)"
+
+    override fun toString(): String = "Seat $seatRow-$num $$price ($description)"
 }

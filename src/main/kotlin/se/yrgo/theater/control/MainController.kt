@@ -39,7 +39,7 @@ class MainController(
             "Seat not found"
         } else {
             val available = bookingService.isSeatFree(selectedSeat)
-            "Seat $selectedSeat is ${
+            "$selectedSeat is ${
                 if (available) "available" else "booked"
             }"
         }
